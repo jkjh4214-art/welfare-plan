@@ -1,0 +1,14 @@
+{
+  "name": "복지급여플랜 — 2027년 기초생활보장 수급자격 판정기",
+  "short_name": "복지급여플랜",
+  "description": "가구원 수·소득·재산으로 생계·의료·주거·교육급여 수급자격과 예상 급여액을 계산합니다.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#1e5b4f",
+  "lang": "ko-KR",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
