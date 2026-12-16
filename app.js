@@ -285,9 +285,18 @@
     setText('hb-base', won(r.housing.base));
     setText('hb-self', r.housing.selfBurden ? '− ' + won(r.housing.selfBurden) : '0원');
     setText('hb-amount', r.housing.eligible ? won(r.housing.amount) : '대상 아님');
-    setText('hb-note', r.housing.eligible
-      ? (r.housing.notes.length ? r.housing.notes.join(' ') : '소득인정액이 생계급여 선정기준 이하라 자기부담분이 없습니다.')
-      : '주거급여 선정기준(' + won(r.thresholds.y2027.housing) + ')을 넘어 임차급여 대상이 아닙니다.');
+    var hbNote;
+    if (!r.housing.eligible) {
+      hbNote = '주거급여 선정기준(' + won(r.thresholds.y2027.housing) + ')을 넘어 임차급여 대상이 아닙니다.';
+    } else if (r.housing.notes.length) {
+      hbNote = r.housing.notes.join(' ');
+    } else if (r.housing.selfBurden > 0) {
+      hbNote = '소득인정액이 생계급여 선정기준을 ' + won(r.housing.excess) + ' 넘어, 초과분의 30%인 ' +
+        won(r.housing.selfBurden) + '을 자기부담분으로 뺐습니다.';
+    } else {
+      hbNote = '소득인정액이 생계급여 선정기준 이하라 자기부담분이 없습니다.';
+    }
+    setText('hb-note', hbNote);
 
     renderWarnings(r, input);
     show('input-error', false);
