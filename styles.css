@@ -577,3 +577,6 @@ td .down { color: var(--high); }
 @media (max-width: 480px) {
   .verdicts { grid-template-columns: 1fr; }
 }
+
+/* 히어로 강조(모바일에서도 그대로 보이도록) */
+.hero h1 .hl { color: var(--accent-deep); }
